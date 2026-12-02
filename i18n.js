@@ -209,6 +209,8 @@ export const STR = {
   sw_match: { en: "It's a match!", zh: "配對成功！" },
   sw_match_sub: { en: "You both swiped right. Say hi!", zh: "你們都想認識對方，打個招呼吧！" },
   sw_keep: { en: "Keep swiping", zh: "繼續滑" },
+  sw_more: { en: "Tap to read more", zh: "點一下看完整介紹" },
+  sw_close: { en: "Close", zh: "關閉" },
   sw_hint: { en: "Drag the card, or use the buttons.", zh: "左右滑動卡片，或點下方按鈕。" },
   cs_label: { en: "I'm 18 or older, and I agree to the <a href=\"/terms.html\" target=\"_blank\">Terms of Use</a> and <a href=\"#/privacy\" target=\"_blank\">privacy policy</a>, including showing my photo and dating preferences to other signed-in students.", zh: "我已年滿 18 歲，並同意<a href=\"/terms.html\" target=\"_blank\">使用條款</a>與<a href=\"#/privacy\" target=\"_blank\">隱私權政策</a>，包括讓其他登入的同學看到我的照片與交友偏好。" },
   cs_need: { en: "Please confirm you're 18+ and agree to the Terms and privacy policy.", zh: "請確認你已滿 18 歲並同意使用條款與隱私權政策。" },

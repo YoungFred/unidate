@@ -506,3 +506,15 @@ label.consent input { width: 20px; height: 20px; flex: none; margin-top: 1px; ac
 .note-in { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fdf0f3; line-height: 1.4; }
 .note-in.new { background: #ffe3ea; box-shadow: inset 0 0 0 1px #ffb3c4; }
 .badge { display: inline-block; min-width: 18px; padding: 1px 6px; border-radius: 999px; background: #e0335a; color: #fff; font-size: .75em; font-weight: 700; line-height: 1.5; text-align: center; vertical-align: middle; }
+
+/* long bios: clamp on the card, tap the card for the full profile */
+.swipe-card .info { max-height: 100%; overflow: hidden; }
+.swipe-card .info .bio { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.swipe-card .more { display: none; margin-top: 6px; font-size: .95rem; color: #ffd9e4; font-weight: 600; }
+.swipe-card.truncated .more { display: block; }
+.detail-sheet { width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; background: #2a1622; border-radius: 22px; padding: 22px 20px; text-align: left; }
+.detail-sheet h2 { margin: 0 0 6px; font-size: 2rem; }
+.detail-sheet .detail-bio { white-space: pre-wrap; line-height: 1.6; color: #f0dbe6; margin: 12px 0 0; }
+.detail-sheet .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.detail-sheet .chip { font-size: 1.05rem; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; }
+.detail-sheet .prompt-card { margin-top: 12px; }

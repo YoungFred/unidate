@@ -577,9 +577,24 @@ async function renderSwipe() {
         <h2>${esc(d.display_name || "—")}</h2>
         <div><span class="tag ${d.school}">${d.school} ${d.school === "NTHU" ? "🐼" : "🦊"}</span>
           <span class="small"> ${esc(d.department || "")}${d.year ? " · " + esc(yearLabel(d.year)) : ""}</span></div>
-        ${d.bio ? `<p>${esc(d.bio)}</p>` : ""}
+        ${d.bio ? `<p class="bio">${esc(d.bio)}</p>` : ""}
+        <div class="more">${t("sw_more")} ↑</div>
         <div class="chips">${vibeChips(d.vibe).map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
       </div></div>`;
+
+  const showDetail = (d) => {
+    const ov = document.createElement("div");
+    ov.className = "overlay";
+    ov.innerHTML = `<div class="detail-sheet">
+        <h2>${esc(d.display_name || "—")}</h2>
+        <div><span class="tag ${d.school}">${d.school} ${d.school === "NTHU" ? "🐼" : "🦊"}</span>
+          <span class="small"> ${esc(d.department || "")}${d.year ? " · " + esc(yearLabel(d.year)) : ""}</span></div>
+        ${d.bio ? `<p class="detail-bio">${esc(d.bio)}</p>` : ""}
+        <div class="chips">${vibeChips(d.vibe).map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+        <button class="btn" id="dClose" style="margin-top:18px;width:100%">${t("sw_close")}</button></div>`;
+    document.body.appendChild(ov);
+    ov.onclick = (e) => { if (e.target === ov || e.target.id === "dClose") ov.remove(); };
+  };
 
   const draw = () => {
     if (i >= deck.length) {
@@ -589,7 +604,10 @@ async function renderSwipe() {
       return;
     }
     $deck.innerHTML = (deck[i + 1] ? cardHtml(deck[i + 1], true) : "") + cardHtml(deck[i], false);
-    wireDrag($deck.querySelector(".swipe-card:not(.under)"));
+    const top = $deck.querySelector(".swipe-card:not(.under)");
+    const b = top && top.querySelector(".bio"), info = top && top.querySelector(".info");
+    if (top && ((b && b.scrollHeight > b.clientHeight + 2) || (info && info.scrollHeight > info.clientHeight + 2))) top.classList.add("truncated");
+    wireDrag(top);
   };
 
   let busy = false;
@@ -625,7 +643,10 @@ async function renderSwipe() {
     const end = () => {
       if (!down) return; down = false; card.classList.remove("dragging");
       if (Math.abs(dx) > 110) decide(dx > 0);
-      else { card.style.transform = ""; like.style.opacity = 0; nope.style.opacity = 0; }
+      else {
+        card.style.transform = ""; like.style.opacity = 0; nope.style.opacity = 0;
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && deck[i]) showDetail(deck[i]);
+      }
       dx = dy = 0;
     };
     card.onpointerup = end; card.onpointercancel = end;
